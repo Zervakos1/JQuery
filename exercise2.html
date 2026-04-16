@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 2</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      margin-bottom: 20px;
+    }
+
+    th,
+    td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: left;
+    }
+
+    tr {
+      color: black;
+    }
+
+    button {
+      margin-right: 10px;
+      padding: 8px 16px;
+    }
+  </style>
+</head>
+<body>
+  <table id="dataTable">
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Office</th>
+    </tr>
+    <tr>
+      <td>John</td>
+      <td>Smith</td>
+      <td>jsmith@sar.com</td>
+      <td>+30 210 1234567</td>
+      <td>PN 514</td>
+    </tr>
+    <tr>
+      <td>Maria</td>
+      <td>Carras</td>
+      <td>mcarras@jsu.edu</td>
+      <td>+30 210 7654321</td>
+      <td>PM 413</td>
+    </tr>
+    <tr>
+      <td>Helen</td>
+      <td>Antypas</td>
+      <td>hantypas@bdg.com</td>
+      <td>+30 2310 654321</td>
+      <td>PK 614</td>
+    </tr>
+    <tr>
+      <td>Afroditi</td>
+      <td>Makri</td>
+      <td>amakri@hughes.edu</td>
+      <td>+30 2310 123456</td>
+      <td>PJ 717</td>
+    </tr>
+  </table>
+
+  <button id="nextBtn">Next</button>
+  <button id="clearBtn">Clear</button>
+
+  <script>
+    const rows = document.querySelectorAll("#dataTable tr:not(:first-child)");
+    const nextBtn = document.querySelector("#nextBtn");
+    const clearBtn = document.querySelector("#clearBtn");
+
+    let currentIndex = -1;
+
+    function resetRows() {
+      rows.forEach((row) => {
+        row.style.color = "black";
+      });
+    }
+
+    function highlightNextRow() {
+      resetRows();
+      currentIndex = (currentIndex + 1) % rows.length;
+      rows[currentIndex].style.color = "red";
+    }
+
+    function clearHighlights() {
+      resetRows();
+      currentIndex = -1;
+    }
+
+    nextBtn.addEventListener("click", highlightNextRow);
+    clearBtn.addEventListener("click", clearHighlights);
+  </script>
+</body>
+</html>
